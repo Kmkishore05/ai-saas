@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply transition-colors duration-300;
+}
+
+body {
+  @apply bg-dark-bg text-white dark:bg-dark-bg dark:text-white;
+  font-feature-settings: "rounding" 1;
+}
+
+html.light body {
+  @apply bg-light-bg text-dark-bg;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent;
+}
+
+/* Selection */
+::selection {
+  @apply bg-primary text-white;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism effect */
+.glass {
+  @apply bg-white/5 dark:bg-white/5 backdrop-blur-md border border-white/10 dark:border-white/10;
+}
+
+.glass-light {
+  @apply bg-black/5 backdrop-blur-md border border-black/10;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
+}
+
+/* Glow effects */
+.glow {
+  box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+}
+
+.glow-sm {
+  box-shadow: 0 0 10px rgba(108, 99, 255, 0.2);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-6 py-3 rounded-lg font-semibold bg-gradient-to-r from-primary to-accent text-white hover:shadow-lg transition-all duration-300 hover:scale-105;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-lg font-semibold bg-white/10 dark:bg-white/5 border border-white/20 text-white hover:bg-white/20 transition-all duration-300;
+}
+
+/* Cards */
+.card {
+  @apply rounded-xl p-6 border border-white/10 dark:border-white/10 transition-all duration-300;
+}
+
+/* Animations */
+@keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aurora-bg {
+  background: linear-gradient(-45deg, #6C63FF, #8B5CF6, #00E5FF, #6C63FF);
+  background-size: 400% 400%;
+  animation: aurora 15s ease infinite;
+}
+
+/* Noise texture */
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='1'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* Smooth reveal animation */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: reveal 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Intersection observer animations */
+.in-view {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* Focus states for accessibility */
+.focus-ring {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-dark-bg;
+}
+
+html.light .focus-ring {
+  @apply ring-offset-light-bg;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .hide-mobile {
+    @apply hidden;
+  }
+}
+
+@media (min-width: 769px) {
+  .show-mobile {
+    @apply hidden;
+  }
+}
+.gradient-text{
+
+background:linear-gradient(
+90deg,
+#3B82F6,
+#8B5CF6,
+#06B6D4,
+#38BDF8,
+#3B82F6
+);
+
+background-size:400%;
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+animation:gradientMove 8s linear infinite;
+
+}
+
+@keyframes gradientMove{
+
+0%{
+
+background-position:0%;
+
+}
+
+100%{
+
+background-position:400%;
+
+}
+
+}
+/* Theme Utilities */
+
+.text-theme {
+  @apply text-slate-900 dark:text-white;
+}
+
+.text-theme-secondary {
+  @apply text-slate-600 dark:text-white/60;
+}
+
+.text-theme-muted {
+  @apply text-slate-400 dark:text-white/40;
+}
+
+.bg-card-theme {
+  @apply bg-white dark:bg-dark-card;
+}
+
+.bg-soft-theme {
+  @apply bg-slate-100 dark:bg-white/5;
+}
+
+.border-theme {
+  @apply border-slate-300 dark:border-white/10;
+}

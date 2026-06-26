@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aisaas.com/sitemap.xml
+
+# Disallow crawling of unnecessary paths
+Disallow: /.next/
+Disallow: /_next/
+Disallow: /api/
+Disallow: /admin/
